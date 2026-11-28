@@ -1,3 +1,5 @@
+v1.1.5 — Sexto cotejo de 2027. Se añadieron 15 puntos aproximados. Quedan 211 ubicaciones pendientes. Ver docs/2027.md.
+
 v1.1.4 — Quinto cotejo de 2027. Se añadieron 41 puntos aproximados en cruces intermedios. Quedan 226 ubicaciones pendientes. Ver docs/2027.md.
 
 v1.1.3 — Cuarto cotejo de 2027. Se añadieron 38 puntos aproximados. Quedan 267 ubicaciones pendientes. Ver docs/2027.md.
