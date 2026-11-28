@@ -1,3 +1,5 @@
+v1.1.2 — Tercer cotejo de 2027. Se añadieron 138 puntos aproximados. Quedan 305 ubicaciones pendientes. Ver docs/2027.md.
+
 v1.1.1 — Segundo cotejo de 2027. Se añadieron 98 puntos aproximados; quedan 443 ubicaciones pendientes. Ver docs/2027.md.
 
 v1.1.0 — 28-11-2026. Se incorporan las 780 filas preaprobadas de 2027. El consolidado suma 4.889 registros. Ver metodología y fuente en docs/2027.md.

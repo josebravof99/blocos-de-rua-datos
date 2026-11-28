@@ -4,7 +4,8 @@ La tabla resume las versiones del consolidado histórico, el mapa y las inscripc
 
 | Versión | Alcance | Cambio y efecto en el análisis |
 | --- | --- | --- |
-| [v1.1.1](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.1) **(más reciente)** | Coordenadas de 2027 | Coteja 541 itinerarios pendientes y añade 98 puntos aproximados al Excel, al CSV y al mapa. [Fuentes y metodología](2027.md#segundo-cotejo-de-ubicaciones-en-v111) |
+| [v1.1.2](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.2) **(más reciente)** | Coordenadas de 2027 | Añade 138 puntos aproximados a partir de CADPRAÇAS, GeoSampa y trazados municipales de 2026 cotejados con el itinerario íntegro. [Fuentes y metodología](2027.md#tercer-cotejo-de-ubicaciones-en-v112) |
+| [v1.1.1](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.1) | Coordenadas de 2027 | Coteja 541 itinerarios pendientes y añade 98 puntos aproximados al Excel, al CSV y al mapa. [Fuentes y metodología](2027.md#segundo-cotejo-de-ubicaciones-en-v111) |
 | [v1.1.0](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.0) | Programación de 2027 | Incorpora 780 filas preaprobadas al Excel, CSV y aplicación. Se asignaron hexágonos a 239 puntos aproximados. |
 | [v1.0.12](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.0.12) | Documentación | Alinea la referencia bibliográfica, el BibTeX y los enlaces de descarga con esta versión. |
 | [v1.0.11](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.0.11) | Documentación | Añade una referencia bibliográfica, un bloque BibTeX y una guía para reportar problemas. |
