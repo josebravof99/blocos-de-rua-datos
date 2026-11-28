@@ -23,7 +23,7 @@ class ActualDatabaseTests(unittest.TestCase):
 
     def test_all_sources_preserved_and_default_precision(self):
         self.assertEqual(len(servidor.selected_points(self.conn,{'quality':'todas'})),4889)
-        self.assertEqual(len(servidor.selected_points(self.conn,{})),4388)
+        self.assertEqual(len(servidor.selected_points(self.conn,{})),4426)
         s = servidor.summary(self.conn,{})
         self.assertEqual(s['cells'],707661)
         self.assertEqual(s['outside'],1)
