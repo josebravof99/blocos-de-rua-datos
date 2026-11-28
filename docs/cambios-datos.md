@@ -4,7 +4,8 @@ La tabla resume las versiones del consolidado histórico, el mapa y las inscripc
 
 | Versión | Alcance | Cambio y efecto en el análisis |
 | --- | --- | --- |
-| [v1.1.5](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.5) **(más reciente)** | Coordenadas de 2027 | Añade 15 referencias aproximadas en cruces y tramos intermedios del itinerario. [Fuentes y metodología](2027.md#sexto-cotejo-de-ubicaciones-en-v115) |
+| [v1.1.6](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.6) **(más reciente)** | Coordenadas de 2027 | Añade siete referencias aproximadas mediante el cotejo de itinerarios de 2025 y 2026. [Fuentes y metodología](2027.md#séptimo-cotejo-de-ubicaciones-en-v116) |
+| [v1.1.5](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.5) | Coordenadas de 2027 | Añade 15 referencias aproximadas en cruces y tramos intermedios del itinerario. [Fuentes y metodología](2027.md#sexto-cotejo-de-ubicaciones-en-v115) |
 | [v1.1.4](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.4) | Coordenadas de 2027 | Añade 41 ubicaciones aproximadas en cruces intermedios del itinerario preaprobado. [Fuentes y metodología](2027.md#quinto-cotejo-de-ubicaciones-en-v114) |
 | [v1.1.3](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.3) | Coordenadas de 2027 | Añade 38 puntos aproximados basados en ejes viarios y en la plaza Márcia Alberti Mammana. [Fuentes y metodología](2027.md#cuarto-cotejo-de-ubicaciones-en-v113) |
 | [v1.1.2](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.2) | Coordenadas de 2027 | Añade 138 puntos aproximados a partir de CADPRAÇAS, GeoSampa y trazados municipales de 2026 cotejados con el itinerario íntegro. [Fuentes y metodología](2027.md#tercer-cotejo-de-ubicaciones-en-v112) |
