@@ -4,7 +4,8 @@ La tabla resume las versiones del consolidado histórico, el mapa y las inscripc
 
 | Versión | Alcance | Cambio y efecto en el análisis |
 | --- | --- | --- |
-| [v1.0.12](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.0.12) **(más reciente)** | Documentación | Alinea la referencia bibliográfica, el BibTeX y los enlaces de descarga con esta versión. |
+| [v1.1.0](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.0) **(más reciente)** | Programación de 2027 | Incorpora 780 filas preaprobadas al Excel, CSV y aplicación. Se asignaron hexágonos a 239 puntos aproximados. |
+| [v1.0.12](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.0.12) | Documentación | Alinea la referencia bibliográfica, el BibTeX y los enlaces de descarga con esta versión. |
 | [v1.0.11](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.0.11) | Documentación | Añade una referencia bibliográfica, un bloque BibTeX y una guía para reportar problemas. |
 | [v1.0.10](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.0.10) | Documentación | Alinea las referencias de versión e incorpora la cifra oficial de 741 blocos inscritos para 2027. |
 | [v1.0.9](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.0.9) | v1.0.9 Base verificada y ultima version actualizada | Publica los mismos archivos de datos y la misma base del mapa que v1.0.8. |
@@ -18,4 +19,4 @@ La tabla resume las versiones del consolidado histórico, el mapa y las inscripc
 | [v1.0.1](revision-v1.0.1.md) | Coordenadas exteriores | Corrige nueve ubicaciones y deja un punto exterior pendiente. El mapa asigna 4.108 de 4.109 registros al municipio. |
 | [v1.0.0](construccion.md) | Primera publicación citable | Reúne 4.109 registros de siete ediciones en 28 columnas con el mapa de hexágonos. |
 
-Para reproducir un análisis, descarga los archivos de la [versión que citaste](https://github.com/josebravof99/blocos-de-rua-datos/releases). Si el análisis depende de fechas o hexágonos de 2025, revisa los informes de v1.0.2 a v1.0.5. Las [inscripciones de 2027](2027.md) proceden del edital de fomento y la programación por bloco sigue en construcción.
+Para reproducir un análisis, descarga los archivos de la [versión que citaste](https://github.com/josebravof99/blocos-de-rua-datos/releases). Si el análisis depende de fechas o hexágonos de 2025, revisa los informes de v1.0.2 a v1.0.5. Las [inscripciones de 2027](2027.md) proceden del edital de fomento y la programación preaprobada consta en el consolidado.

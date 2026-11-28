@@ -29,8 +29,8 @@ WIDTHS = [25, 50, 100, 200, 500]
 PROJECT = Transformer.from_crs(4326, 31983, always_xy=True)
 UNPROJECT = Transformer.from_crs(31983, 4326, always_xy=True)
 DATA = APP / 'datos'
-DB = DATA / 'v1.0.5' / 'mapa.sqlite'
-YEARS = [2018, 2019, 2020, 2023, 2024, 2025, 2026]
+DB = DATA / 'v1.1.0' / 'mapa.sqlite'
+YEARS = [2018, 2019, 2020, 2023, 2024, 2025, 2026, 2027]
 OFFSETS = np.array([(RADIUS * math.cos(math.radians(30 + 60 * i)),
                      RADIUS * math.sin(math.radians(30 + 60 * i))) for i in range(6)])
 
@@ -102,14 +102,18 @@ def source_rows():
 def read_points():
     records = []
     for year, idx, row in source_rows():
-        lat, lon = float(row['Latitud']), float(row['Longitud'])
-        if not (math.isfinite(lat) and math.isfinite(lon) and -90 <= lat <= 90 and -180 <= lon <= 180):
-            raise ValueError(f'Coordenadas inválidas: {year}, fila {idx}')
-        x, y = PROJECT.transform(lon, lat)
-        q, r = axial(x, y)
+        lat = lon = x = y = q = r = hex_id = None
+        if row['Latitud'] or row['Longitud']:
+            lat, lon = float(row['Latitud']), float(row['Longitud'])
+            if not (math.isfinite(lat) and math.isfinite(lon) and -90 <= lat <= 90 and -180 <= lon <= 180):
+                raise ValueError(f'Coordenadas inválidas: {year}, fila {idx}')
+            x, y = PROJECT.transform(lon, lat)
+            q, r = axial(x, y)
+            hex_id = hex_name(q, r)
+        point_quality = quality(row['Clase de georreferenciación']) if hex_id else 'sin_coordenada'
         records.append(dict(id=f'{year}-{idx:04d}', year=year, name=row['Nombre del bloco'],
-            date=row['Fecha'], lat=lat, lon=lon, x=x, y=y, q=q, r=r, hex_id=hex_name(q, r),
-            quality=quality(row['Clase de georreferenciación']), district='', subprefecture='',
+            date=row['Fecha'], lat=lat, lon=lon, x=x, y=y, q=q, r=r, hex_id=hex_id,
+            quality=point_quality, district='', subprefecture='',
             address=row['Dirección de concentración'], route_text=row['Recorrido / calles'],
             source=row['Referencia directa'], source_id=row['ID de fuente'],
             source_record_id=row['ID en fuente'], original_zone=row['Región / zona'],
@@ -136,6 +140,8 @@ def geography():
 def assign_points(points, districts):
     tree = shapely.STRtree([d['geometry'] for d in districts])
     for row in points:
+        if row['hex_id'] is None:
+            continue
         point = Point(row['x'], row['y'])
         matches = sorted(int(i) for i in tree.query(point) if districts[int(i)]['geometry'].covers(point))
         if matches:
@@ -277,7 +283,8 @@ def build(width=50, workers=8, progress=None):
         width_m=WIDTH, side_m=RADIUS, area_m2=FULL_AREA, crs='EPSG:31983',
         workers=workers, prepared_at=datetime.now(timezone.utc).isoformat(), boundary_snapshot='2026-10-06',
         boundary_rule='Mayor área de intersección con distrito; IDs axiales con origen UTM (0,0)',
-        outside_points=sum(not p['district'] for p in points), quality_counts=dict(Counter(p['quality'] for p in points)),
+        outside_points=sum(p['hex_id'] is not None and not p['district'] for p in points),
+        unlocated_points=sum(p['hex_id'] is None for p in points), quality_counts=dict(Counter(p['quality'] for p in points)),
         districts=[{k:v for k,v in d.items() if k!='geometry'} for d in districts],
         boundary_sources=[dict(file=p.name, sha256=hashlib.sha256(p.read_bytes()).hexdigest(),
             url='https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs',
@@ -289,13 +296,13 @@ def build(width=50, workers=8, progress=None):
     conn.row_factory = sqlite3.Row
     install_daily_panel(conn,width)
     checks = dict(point_count=conn.execute('SELECT count(*) FROM points').fetchone()[0],
-        unique_hexagons=metadata['total_hexagons'], points_in_city=len(points)-metadata['outside_points'],
+        unique_hexagons=metadata['total_hexagons'], points_in_city=sum(bool(p['district']) for p in points),
         outside_points=metadata['outside_points'], points_without_hexagon=missing,
         count_sum=conn.execute('SELECT sum(n) FROM counts').fetchone()[0],
         municipal_area_m2=municipality.area,
         sum_hex_municipal_area_m2=conn.execute('SELECT sum(municipal_area) FROM hexagons').fetchone()[0],
         integrity=conn.execute('PRAGMA integrity_check').fetchone()[0])
-    assert checks['point_count'] == 4109
+    assert checks['point_count'] == len(points)
     assert checks['count_sum'] == checks['points_in_city']
     # municipal_area se guarda con 6 decimales: tolerancia proporcional al nº de celdas.
     assert abs(checks['municipal_area_m2'] - checks['sum_hex_municipal_area_m2']) < max(1.0, metadata['total_hexagons'] * 1e-6)

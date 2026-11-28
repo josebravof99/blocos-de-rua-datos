@@ -45,10 +45,10 @@ class GeometryTests(unittest.TestCase):
 
     def test_source_counts_and_occurrence_identifiers(self):
         rows = self.g.read_points()
-        self.assertEqual(len(rows), 4109)
-        self.assertEqual(len({r['id'] for r in rows}), 4109)
+        self.assertEqual(len(rows), 4889)
+        self.assertEqual(len({r['id'] for r in rows}), 4889)
         self.assertEqual(sum(r['quality'] == 'exacta' for r in rows), 1078)
-        self.assertEqual({r['year'] for r in rows}, {2018, 2019, 2020, 2023, 2024, 2025, 2026})
+        self.assertEqual({r['year'] for r in rows}, {2018, 2019, 2020, 2023, 2024, 2025, 2026, 2027})
 
 
 if __name__ == '__main__':

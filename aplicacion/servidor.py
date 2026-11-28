@@ -28,7 +28,7 @@ import numpy as np
 
 QUALITY = {'analisis': ['exacta', 'calle'], 'exacta': ['exacta'], 'calle': ['calle'],
            'centroide': ['centroide'], 'heredada': ['heredada'],
-           'todas': ['exacta', 'calle', 'centroide', 'heredada']}
+           'todas': ['exacta', 'calle', 'centroide', 'heredada', 'sin_coordenada']}
 
 _LAYOUTS = {}
 
@@ -378,7 +378,8 @@ def summary(conn, params):
     by_date = {d: dict(points=sum(p['date']==d for p in rows)) for d in sorted({p['date'] for p in rows})}
     return dict(points=len(rows), total_points=total, excluded=total-len(rows),
         treated=exposed, cells=cells, controls=cells-exposed,
-        outside=sum(p['cell_district'] is None for p in rows),
+        outside=sum(p['cell_district'] is None and p['quality'] != 'sin_coordenada' for p in rows),
+        unlocated=sum(p['quality'] == 'sin_coordenada' for p in selected_points(conn, excluded_params)),
         quality=dict(Counter(p['quality'] for p in rows)), by_year=by_year, by_date=by_date)
 
 

@@ -15,7 +15,7 @@ El CSV usa UTF-8, separador de coma y punto decimal. Excel reúne los mismos cam
 | Dirección de concentración | Dirección o punto de encuentro descrito en el registro. |
 | Recorrido / calles | Itinerario textual o tramo informado. La geometría dibujada en el mapa tiene cobertura propia. |
 | Dirección de dispersión | Lugar indicado para el término o dispersión. |
-| Latitud | Latitud del punto utilizado en el mapa, en grados decimales. Leer junto con la clase de georreferenciación. |
+| Latitud | Latitud del punto utilizado en el mapa, en grados decimales. Vacía si la ubicación está pendiente. Leer junto con la clase de georreferenciación. |
 | Longitud | Longitud del mismo punto, en grados decimales. En GeoJSON el orden del par es longitud, latitud. |
 | Región / zona | Referencia territorial textual del programa. Puede diferir de la ubicación que resulta de cruzar el punto con el mapa. |
 | Barrio | Barrio consignado por la fuente, cuando está disponible. |
@@ -35,7 +35,7 @@ El CSV usa UTF-8, separador de coma y punto decimal. Excel reúne los mismos cam
 
 ## Ejemplo del mapa
 
-Abre la aplicación de v1.0.12 y elige **2026 → sábado 7 de febrero → 50 m**. Usa toda la ciudad, todos los distritos y horarios, y deja la búsqueda vacía. Cambia solo **Precisión de las coordenadas**. Estos son los resultados del resumen municipal para la grilla incluida.
+Abre la aplicación de v1.1.0 y elige **2026 → sábado 7 de febrero → 50 m**. Usa toda la ciudad, todos los distritos y horarios, y deja la búsqueda vacía. Cambia solo **Precisión de las coordenadas**. Estos son los resultados del resumen municipal para la grilla incluida.
 
 | Precisión seleccionada | Ocurrencias incluidas | Hexágonos con al menos un punto |
 | --- | ---: | ---: |

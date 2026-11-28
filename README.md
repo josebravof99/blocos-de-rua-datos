@@ -1,8 +1,8 @@
 # Blocos de rua de São Paulo
 
-¿Cuándo y dónde se programaron los desfiles del carnaval de calle de São Paulo? Esta base reúne **4.109 registros** de siete ediciones: 2018, 2019, 2020, 2023, 2024, 2025 y 2026. Cada fila corresponde a una aparición de un bloco en una fuente. Un mismo bloco puede figurar en distintas fechas o ediciones. **La edición 2027 está en construcción, a la espera de que la Prefeitura de São Paulo publique la programación por bloco.** [Inscripciones y calendario general de 2027](docs/2027.md)
+¿Cuándo y dónde se programaron los desfiles del carnaval de calle de São Paulo? Esta base reúne **4.889 registros** de ocho ediciones (2018–2020 y 2023–2027). Cada fila corresponde a una aparición de un bloco en una fuente. Un mismo bloco puede figurar en distintas fechas o ediciones. **2027 incorpora 780 desfiles preaprobados según la Portaria 008/2026.** [Programación y fuentes de 2027](docs/2027.md)
 
-**[Descargar la base en Excel](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.0.12/BlocosdeRuaData.xlsx)** · **[Descargar el CSV consolidado](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.0.12/blocos.csv)** · **[Instalar la aplicación](#instalar-la-aplicación)**
+**[Descargar la base en Excel](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.0/BlocosdeRuaData.xlsx)** · **[Descargar el CSV consolidado](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.0/blocos.csv)** · **[Instalar la aplicación](#instalar-la-aplicación)**
 
 Para consultar los registros basta con abrir el Excel o importar el CSV en tu herramienta habitual. Puedes hacerlo sin instalar Python ni ejecutar la app. [Fuentes y permisos de los datos](docs/permisos-datos.md)
 
@@ -12,14 +12,15 @@ Para consultar los registros basta con abrir el Excel o importar el CSV en tu he
 
 ## Qué contiene la base
 
-El CSV reúne los siete años en una sola tabla de 28 columnas. En el Excel, la hoja **Consolidado** contiene los registros y **Fuentes** documenta su procedencia. Para seguir una corrección, busca el bloco y la fecha, consulta la referencia directa y lee la observación de esa fila.
+El CSV reúne los ocho años en una sola tabla de 28 columnas. En el Excel, la hoja **Consolidado** contiene los registros y **Fuentes** documenta su procedencia. Para seguir una corrección, busca el bloco y la fecha, consulta la referencia directa y lee la observación de esa fila.
 
 | Ubicación disponible | Registros |
 | --- | ---: |
 | Punto exacto según la fuente | 1.078 |
-| Aproximación por dirección, calle o recorrido | 2.835 |
+| Aproximación por dirección, calle o recorrido | 3.074 |
 | Centroide de barrio o subprefectura | 179 |
 | Coordenada heredada sin método documentado | 17 |
+| Ubicación pendiente | 541 |
 
 El campo **Estado de verificación** indica qué se sabe sobre cada desfile. La cobertura depende de las fuentes disponibles. En particular, 2021 y 2022 quedan fuera de la serie. [Fuentes, correcciones y límites](LEEME_fuentes_y_formato.txt)
 
@@ -27,7 +28,7 @@ La v1.0.2 incorpora las rectificaciones de programación de 2025. [Consultar los
 
 La v1.0.3 actualiza 20 puntos con cartografía municipal. [Cotejo de las 33 direcciones](docs/revision-v1.0.3.md)
 
-[Cotejo de los 13 casos de 2025 en v1.0.4](docs/revision-v1.0.4.md) · [Inscripciones y calendario general de 2027](docs/2027.md)
+[Cotejo de los 13 casos de 2025 en v1.0.4](docs/revision-v1.0.4.md) · [Programación y fuentes de 2027](docs/2027.md)
 
 [Revisión de los siete casos de 2025 en v1.0.5](docs/revision-v1.0.5.md)
 
@@ -35,9 +36,9 @@ La v1.0.3 actualiza 20 puntos con cartografía municipal. [Cotejo de las 33 dire
 
 [Cómo se construyó la base y cómo se utilizó IA](docs/construccion.md) · [Diccionario de las 28 columnas y ejemplo del mapa](docs/diccionario.md)
 
-Si usas la base de datos en un artículo o proyecto, puedes citar la versión que descargaste. Para la v1.0.12, la referencia es:
+Si usas la base de datos en un artículo o proyecto, puedes citar la versión que descargaste. Para la v1.1.0, la referencia es:
 
-> Bravo Fernández, José & Antonia Romero. *Blocos de rua de São Paulo: base consolidada de desfiles y coordenadas* (v1.0.12) [conjunto de datos]. 25 de noviembre de 2026. GitHub. [Publicación v1.0.12](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.0.12)
+> Bravo Fernández, José & Antonia Romero. *Blocos de rua de São Paulo: base consolidada de desfiles y coordenadas* (v1.1.0) [conjunto de datos]. 28 de noviembre de 2026. GitHub. [Publicación v1.1.0](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.0)
 
 **BibTeX**
 
@@ -47,8 +48,8 @@ Si usas la base de datos en un artículo o proyecto, puedes citar la versión qu
   title = {Blocos de rua de São Paulo: base consolidada de desfiles y coordenadas},
   year = {2026},
   month = nov,
-  note = {Conjunto de datos, versión 1.0.12},
-  url = {https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.0.12}
+  note = {Conjunto de datos, versión 1.1.0},
+  url = {https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.0}
 }
 ```
 
@@ -64,7 +65,7 @@ Para comparar lugares en una misma fecha, descarga el **panel por hexágono y d�
 
 ## Instalar la aplicación
 
-Descarga y descomprime el [proyecto completo](https://github.com/josebravof99/blocos-de-rua-datos/archive/refs/tags/v1.0.12.zip). Abre una terminal en la carpeta del README. Los siguientes comandos crean un entorno virtual con Python 3.14 e instalan allí las dependencias.
+Descarga y descomprime el [proyecto completo](https://github.com/josebravof99/blocos-de-rua-datos/archive/refs/tags/v1.1.0.zip). Abre una terminal en la carpeta del README. Los siguientes comandos crean un entorno virtual con Python 3.14 e instalan allí las dependencias.
 
 **Windows (PowerShell)**
 

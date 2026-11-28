@@ -22,8 +22,8 @@ class ActualDatabaseTests(unittest.TestCase):
         self.conn.close()
 
     def test_all_sources_preserved_and_default_precision(self):
-        self.assertEqual(len(servidor.selected_points(self.conn,{'quality':'todas'})),4109)
-        self.assertEqual(len(servidor.selected_points(self.conn,{})),3913)
+        self.assertEqual(len(servidor.selected_points(self.conn,{'quality':'todas'})),4889)
+        self.assertEqual(len(servidor.selected_points(self.conn,{})),4152)
         s = servidor.summary(self.conn,{})
         self.assertEqual(s['cells'],707661)
         self.assertEqual(s['outside'],1)
@@ -34,7 +34,7 @@ class ActualDatabaseTests(unittest.TestCase):
         points = servidor.selected_points(self.conn,params)
         panel = list(servidor.panel_rows(self.conn,params))
         s = servidor.summary(self.conn,params)
-        self.assertEqual(len(panel),s['cells']*7)
+        self.assertEqual(len(panel),s['cells']*len(servidor.YEARS))
         self.assertEqual(sum(r['n_ocurrencias'] for r in panel),len(points))
         self.assertTrue(any(r['n_ocurrencias']==0 for r in panel))
         for year in servidor.YEARS:
