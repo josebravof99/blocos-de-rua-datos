@@ -1,4 +1,4 @@
-# Revisión v1.1.9 (pendiente de publicación)
+# Revisión v1.1.9
 
 Esta revisión corrige problemas de formato detectados en una auditoría del consolidado. **No cambia el número de filas (4.889), las coordenadas ni los hexágonos.** Cada fila modificada lleva en «Observaciones / límites» una nota que empieza por «Revisión v1.1.9.».
 

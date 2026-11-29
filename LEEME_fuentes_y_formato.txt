@@ -1,3 +1,5 @@
+v1.1.9 — Auditoría de formato y documentación. Se corrigen nueve horarios según las fuentes originales, se completa Precio en 2027 («No informado en la fuente»), se repara la codificación de 1.328 observaciones y se documentan ausencias y repeticiones. No cambian filas, coordenadas ni hexágonos. Ver docs/revision-v1.1.9.md.
+
 v1.1.8 — Los 780 registros de 2027 tienen referencia espacial. Se añadieron 181 puntos representativos de subprefectura de baja precisión. Ver docs/cotejo-2027-v1.1.8.csv.
 
 v1.1.7 — Cotejo de las 204 ubicaciones pendientes de 2027. Se añadieron 23 puntos aproximados. Quedan 181 ubicaciones pendientes. Ver docs/cotejo-2027-v1.1.7.csv.
