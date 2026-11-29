@@ -21,7 +21,7 @@ El CSV reúne los ocho años en una sola tabla de 28 columnas. En el Excel, la h
 | Centroide o punto representativo de barrio o subprefectura | 360 |
 | Coordenada heredada sin método documentado | 17 |
 
-El campo **Estado de verificación** indica qué se sabe sobre cada desfile. La cobertura depende de las fuentes disponibles. En particular, 2021 y 2022 quedan fuera de la serie. [Fuentes, correcciones y límites](LEEME_fuentes_y_formato.txt)
+El campo **Estado de verificación** indica qué se sabe sobre cada desfile. La cobertura depende de las fuentes disponibles. En particular, **2021 y 2022 quedan fuera de la serie** por la suspensión del carnaval de calle oficial durante la pandemia de COVID-19. [Fuentes, correcciones y límites](LEEME_fuentes_y_formato.txt)
 
 La v1.0.2 incorpora las rectificaciones de programación de 2025. [Consultar los 38 renglones de los cinco anexos](docs/revision-v1.0.2.md)
 

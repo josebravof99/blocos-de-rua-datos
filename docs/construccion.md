@@ -1,6 +1,6 @@
 # Cómo se construyó la base
 
-La unidad de observación es una aparición de un bloco en la programación de una edición. El mismo nombre puede aparecer varias veces, incluso el mismo día. La versión 1.1.9 reúne 4.889 registros de 2018, 2019, 2020, 2023, 2024, 2025, 2026 y 2027. La serie carece de observaciones para 2021 y 2022.
+La unidad de observación es una aparición de un bloco en la programación de una edición. El mismo nombre puede aparecer varias veces, incluso el mismo día. La versión 1.1.9 reúne 4.889 registros de 2018, 2019, 2020, 2023, 2024, 2025, 2026 y 2027. La serie carece de observaciones para 2021 y 2022 debido a la suspensión del carnaval de calle oficial por la pandemia de COVID-19.
 
 ## De la programación a la tabla
 
