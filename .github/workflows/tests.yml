@@ -23,9 +23,11 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip && pip install -r aplicacion/requirements.txt
 
-      - name: Prepare map SQLite database from Release
+      - name: Prepare map SQLite database from a published fixture
         run: |
-          python -c "import sys; sys.path.insert(0, 'aplicacion'); import iniciar; iniciar.preparar_base()"
+          # Update this URL to a published asset when the map checksum changes.
+          curl --fail --location --retry 3 --output aplicacion/datos/mapa.sqlite.gz https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.10/mapa.sqlite.gz
+          python -c "import sys; sys.path.insert(0, 'aplicacion'); import iniciar; from pathlib import Path; iniciar.grilla_verificada(Path('aplicacion/datos/mapa.sqlite.gz')) or sys.exit('CI map fixture SHA-256 mismatch'); iniciar.preparar_base()"
 
       - name: Run unit and integration tests
         run: python -m unittest discover -s aplicacion/tests -v
