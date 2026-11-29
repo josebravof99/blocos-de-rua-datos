@@ -4,7 +4,7 @@ Programación del carnaval de calle de São Paulo y mapa de hexágonos para expl
 
 **4.889 registros** · **8 ediciones** · **780 registros preaprobados para 2027**
 
-**[Descargar Excel](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.11/BlocosdeRuaData.xlsx)** · **[Descargar CSV](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.11/blocos.csv)** · **[Descargar la aplicación en ZIP](https://github.com/josebravof99/blocos-de-rua-datos/archive/refs/tags/v1.1.11.zip)** · [Cómo instalarla](#instalar-la-aplicación)
+**[Descargar Excel](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.12/BlocosdeRuaData.xlsx)** · **[Descargar CSV](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.12/blocos.csv)** · **[Descargar la aplicación en ZIP](https://github.com/josebravof99/blocos-de-rua-datos/archive/refs/tags/v1.1.12.zip)** · [Cómo instalarla](#instalar-la-aplicación)
 
 [![Mapa de São Paulo con los desfiles del 7 de febrero de 2026 y sus hexágonos vecinos](docs/atlas-sao-paulo.png)](docs/atlas-sao-paulo.png)
 
@@ -63,9 +63,9 @@ La Portaria 008/2026 recoge **780 registros preaprobados**. Todos tienen una ref
 
 ## Instalar la aplicación
 
-La v1.1.11 verifica la huella SHA-256 del mapa comprimido cuando lo descarga o reutiliza.
+La v1.1.12 verifica la huella SHA-256 del mapa comprimido cuando lo descarga o reutiliza.
 
-Descarga y descomprime el [proyecto completo](https://github.com/josebravof99/blocos-de-rua-datos/archive/refs/tags/v1.1.11.zip). Abre una terminal en la carpeta del README. Los siguientes comandos crean un entorno virtual con Python 3.14 e instalan allí las dependencias.
+Descarga y descomprime el [proyecto completo](https://github.com/josebravof99/blocos-de-rua-datos/archive/refs/tags/v1.1.12.zip). Abre una terminal en la carpeta del README. Los siguientes comandos crean un entorno virtual con Python 3.14 e instalan allí las dependencias.
 
 **Windows (PowerShell)**
 
@@ -87,9 +87,9 @@ Para volver a abrir la aplicación, repite el último comando. En el primer inic
 
 ## Cómo usar y citar esta versión
 
-Si usas la base de datos en un artículo o proyecto, puedes citar la versión que descargaste. Para la v1.1.11, la referencia es:
+Si usas la base de datos en un artículo o proyecto, puedes citar la versión que descargaste. Para la v1.1.12, la referencia es:
 
-> Bravo Fernández, José & Antonia Romero. *Blocos de rua de São Paulo: base consolidada de desfiles y coordenadas* (v1.1.11) [conjunto de datos]. 29 de noviembre de 2026. GitHub. [Publicación v1.1.11](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.11)
+> Bravo Fernández, José & Antonia Romero. *Blocos de rua de São Paulo: base consolidada de desfiles y coordenadas* (v1.1.12) [conjunto de datos]. 29 de noviembre de 2026. GitHub. [Publicación v1.1.12](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.12)
 
 **BibTeX**
 
@@ -99,8 +99,8 @@ Si usas la base de datos en un artículo o proyecto, puedes citar la versión qu
   title = {Blocos de rua de São Paulo: base consolidada de desfiles y coordenadas},
   year = {2026},
   month = nov,
-  note = {Conjunto de datos, versión 1.1.11},
-  url = {https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.11}
+  note = {Conjunto de datos, versión 1.1.12},
+  url = {https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.12}
 }
 ```
 
