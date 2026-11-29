@@ -10,3 +10,4 @@ aplicacion/datos/validacion*.json
 aplicacion/datos/v*/
 aplicacion/datos/mapa.sqlite.gz
 aplicacion/datos/v1.1.10/
+aplicacion/datos/v1.1.11/

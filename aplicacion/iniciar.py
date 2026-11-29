@@ -9,7 +9,7 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 
-GZ_URL = 'https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.10/mapa.sqlite.gz'
+GZ_URL = 'https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.11/mapa.sqlite.gz'
 GZ_SHA256 = '1e630155c812e4cc324f769400761fa7bb5c0ca1c0e38cdb6a319af3243301a9'
 MAX_GZ_BYTES = 100 * 1024 * 1024
 MAX_SQLITE_BYTES = 512 * 1024 * 1024
@@ -55,7 +55,7 @@ def grilla_verificada(archivo: Path) -> bool:
 
 def preparar_base():
     datos = Path(__file__).resolve().parent / 'datos'
-    destino = datos / 'v1.1.10' / 'mapa.sqlite'
+    destino = datos / 'v1.1.11' / 'mapa.sqlite'
     destino.parent.mkdir(exist_ok=True)
     if destino.exists():
         return
