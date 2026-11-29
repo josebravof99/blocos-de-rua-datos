@@ -22,7 +22,9 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 APP = Path(__file__).resolve().parent
-sys.path.insert(0, str(APP / 'vendor_python'))
+_VENDOR = APP / 'vendor_python'
+if _VENDOR.is_dir():
+    sys.path.append(str(_VENDOR))
 from preparar import DATA, DB, YEARS, RADIUS, PROJECT, UNPROJECT, OFFSETS, center, source_rows
 import numpy as np
 
@@ -121,9 +123,12 @@ def run_custom_build(width):
             build_grid(width, workers=min(8, os.cpu_count() or 1), progress=prog)
             st.update(status='done', stage='listo', done=1, total=1, percent=100,
                       elapsed=round(time.time() - t0, 1), eta=0)
-        except Exception as e:
+        except ValueError as e:
             print(f'Error generando {width} m: {e}', file=sys.stderr, flush=True)
             st.update(status='error', error=str(e), elapsed=round(time.time() - t0, 1))
+        except Exception as e:
+            print(f'Error generando {width} m: {e}', file=sys.stderr, flush=True)
+            st.update(status='error', error='No se pudo generar la grilla local.', elapsed=round(time.time() - t0, 1))
     threading.Thread(target=target, daemon=True).start()
     return dict(st)
 
@@ -627,6 +632,11 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             if parsed.path != '/api/builds':
                 return self.json_response({'error':'Ruta no encontrada'},404)
+            host = (self.headers.get('Host') or '').lower()
+            expected_origin = 'http://' + host
+            origins = self.headers.get_all('Origin', [])
+            if origins != [expected_origin]:
+                return self.json_response({'error':'Origen local requerido'}, 403)
             if self.headers.get_content_type() != 'application/json':
                 return self.json_response({'error':'Se requiere JSON'}, 415)
             lengths = self.headers.get_all('Content-Length', [])
@@ -647,8 +657,11 @@ class Handler(SimpleHTTPRequestHandler):
                 raise ValueError('El valor propio debe ser mayor a 100 m (25 y 50 ya existen)')
             if width > 2000:
                 raise ValueError('El máximo es 2000 m')
-            if width in available_widths():
+            existing = available_widths()
+            if width in existing:
                 return self.json_response(dict(build_status(width), exists=True))
+            if sum(1 for w in existing if w > 100) >= 10:
+                raise ValueError('Se alcanzó el límite de 10 grillas personalizadas guardadas')
             return self.json_response(run_custom_build(width))
         except (ValueError,KeyError) as e:
             self.json_response({'error':str(e)},400)

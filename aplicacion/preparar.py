@@ -14,7 +14,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 APP = Path(__file__).resolve().parent
-sys.path.insert(0, str(APP / 'vendor_python'))
+_VENDOR = APP / 'vendor_python'
+if _VENDOR.is_dir():
+    sys.path.append(str(_VENDOR))
 import numpy as np
 import shapely
 from pyproj import Transformer

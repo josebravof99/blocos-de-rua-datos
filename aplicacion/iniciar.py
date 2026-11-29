@@ -1,24 +1,45 @@
 """Abre una instancia existente o inicia el mapa en el navegador."""
 import gzip
+import hashlib
 import shutil
-import tempfile
 import subprocess
 import sys
+import tempfile
 import urllib.request
 import webbrowser
 from pathlib import Path
 
 GZ_URL = 'https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.9/mapa.sqlite.gz'
+GZ_SHA256 = '1e630155c812e4cc324f769400761fa7bb5c0ca1c0e38cdb6a319af3243301a9'
+MAX_GZ_BYTES = 100 * 1024 * 1024
+MAX_SQLITE_BYTES = 512 * 1024 * 1024
+
+
+def _copy_limited(origen, salida, max_bytes, hasher=None):
+    total = 0
+    while True:
+        bloque = origen.read(1 << 20)
+        if not bloque:
+            break
+        total += len(bloque)
+        if total > max_bytes:
+            raise ValueError('El archivo excede el tamaño máximo permitido.')
+        if hasher is not None:
+            hasher.update(bloque)
+        salida.write(bloque)
 
 
 def descargar_grilla(destino_gz: Path):
-    """Descarga mapa.sqlite.gz desde la Release si no está incluido en el clon."""
+    """Descarga mapa.sqlite.gz desde la Release y verifica su SHA-256."""
     print(f'Descargando grilla del mapa desde {GZ_URL} ...')
     with tempfile.NamedTemporaryFile(dir=destino_gz.parent, delete=False) as tmp:
         temporal = Path(tmp.name)
     try:
+        hasher = hashlib.sha256()
         with urllib.request.urlopen(GZ_URL, timeout=120) as resp, temporal.open('wb') as salida:
-            shutil.copyfileobj(resp, salida)
+            _copy_limited(resp, salida, MAX_GZ_BYTES, hasher=hasher)
+        if hasher.hexdigest() != GZ_SHA256:
+            raise ValueError('La verificación SHA-256 de mapa.sqlite.gz falló.')
         temporal.replace(destino_gz)
     finally:
         temporal.unlink(missing_ok=True)
@@ -37,7 +58,7 @@ def preparar_base():
         temporal = Path(tmp.name)
     try:
         with gzip.open(origen_gz, 'rb') as origen, temporal.open('wb') as salida:
-            shutil.copyfileobj(origen, salida)
+            _copy_limited(origen, salida, MAX_SQLITE_BYTES)
         temporal.replace(destino)
     finally:
         temporal.unlink(missing_ok=True)

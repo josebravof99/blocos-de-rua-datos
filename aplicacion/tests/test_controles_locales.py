@@ -33,7 +33,16 @@ class ControlesLocales(unittest.TestCase):
             self.assertFalse(self.handler.parse_request())
         self.assertEqual(self.handler.send_error.call_args.args[0], 403)
 
+    def test_post_requiere_origen_local(self):
+        body = json.dumps({'width': 350}).encode()
+        self.handler.headers['Content-Type'] = 'application/json'
+        self.handler.headers['Content-Length'] = str(len(body))
+        self.handler.rfile = io.BytesIO(body)
+        self.handler.do_POST()
+        self.assertEqual(self.handler.json_response.call_args.args[1], 403)
+
     def test_largo_se_valida_antes_de_leer(self):
+        self.handler.headers['Origin'] = 'http://127.0.0.1:8765'
         self.handler.headers['Content-Type'] = 'application/json'
         self.handler.headers['Content-Length'] = '1025'
         self.handler.rfile = Mock()
@@ -43,6 +52,7 @@ class ControlesLocales(unittest.TestCase):
 
     def test_solicitud_normal_de_grilla(self):
         body = json.dumps({'width': 350}).encode()
+        self.handler.headers['Origin'] = 'http://127.0.0.1:8765'
         self.handler.headers['Content-Type'] = 'application/json'
         self.handler.headers['Content-Length'] = str(len(body))
         self.handler.rfile = io.BytesIO(body)
