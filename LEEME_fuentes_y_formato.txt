@@ -1,3 +1,5 @@
+v1.1.8 — Los 780 registros de 2027 tienen referencia espacial. Se añadieron 181 puntos representativos de subprefectura de baja precisión. Ver docs/cotejo-2027-v1.1.8.csv.
+
 v1.1.7 — Cotejo de las 204 ubicaciones pendientes de 2027. Se añadieron 23 puntos aproximados. Quedan 181 ubicaciones pendientes. Ver docs/cotejo-2027-v1.1.7.csv.
 
 v1.1.6 — Séptimo cotejo de 2027. Se añadieron siete puntos aproximados. Quedan 204 ubicaciones pendientes. Ver docs/2027.md.

@@ -1,6 +1,6 @@
 # Cómo usar Blocos de rua de São Paulo
 
-Esta guía corresponde a la [versión v1.1.7](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.7).
+Esta guía corresponde a la [versión v1.1.8](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.8).
 
 Elige un año y una fecha para consultar la programación de ese día. Si seleccionas un distrito, el mapa encuadra la zona. Pulsa un punto para ver el nombre, los horarios y la fuente del desfile. La vista inicial incluye los puntos exactos según la fuente y las aproximaciones por calle. El filtro de precisión permite consultar también centroides y coordenadas heredadas.
 
@@ -29,4 +29,4 @@ La exposición se calcula a partir del punto de cada registro. La capa de recorr
 
 El código de la aplicación se distribuye bajo licencia MIT. Consulta las condiciones de cada fuente antes de reutilizar o redistribuir datos y capas geográficas. [Licencia de la aplicación](LICENSE) · [Fuentes y permisos de los datos](../docs/permisos-datos.md)
 
-En 2027, selecciona **Todas** y descarga el CSV de puntos para recuperar también la programación sin georreferenciar. Estos registros no aportan exposición espacial.
+En 2027, selecciona **Todas** para ver también los 181 puntos representativos de subprefectura. El filtro inicial de análisis espacial excluye esas referencias territoriales.
