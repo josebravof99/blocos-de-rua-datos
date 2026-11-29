@@ -4,7 +4,8 @@ La tabla resume las versiones del consolidado histórico, el mapa y las inscripc
 
 | Versión | Alcance | Cambio y efecto en el análisis |
 | --- | --- | --- |
-| [v1.1.9](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.9) **(más reciente)** | Formato y documentación | Corrige nueve horarios con la fuente original, completa el precio de 2027 como «No informado en la fuente», repara la codificación de 1.328 observaciones y documenta ausencias y repeticiones. No cambia filas, coordenadas ni hexágonos. [Informe de revisión](revision-v1.1.9.md) |
+| [v1.1.10](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.10) **(más reciente)** | Seguridad de la aplicación | Incluye las mejoras del servidor local y verifica la huella SHA-256 del mapa comprimido al descargarlo o reutilizarlo. |
+| [v1.1.9](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.9) | Formato y documentación | Corrige nueve horarios con la fuente original, completa el precio de 2027 como «No informado en la fuente», repara la codificación de 1.328 observaciones y documenta ausencias y repeticiones. No cambia filas, coordenadas ni hexágonos. [Informe de revisión](revision-v1.1.9.md) |
 | [v1.1.8](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.8) | Referencias de 2027 | Completa la cobertura con [181 puntos representativos de subprefectura](cotejo-2027-v1.1.8.csv), clasificados como centroides de área. |
 | [v1.1.7](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.7) | Coordenadas de 2027 | Añade 23 referencias aproximadas y publica el [resultado de las 204 filas cotejadas](cotejo-2027-v1.1.7.csv). |
 | [v1.1.6](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.6) | Coordenadas de 2027 | Añade siete referencias aproximadas mediante el cotejo de itinerarios de 2025 y 2026. [Fuentes y metodología](2027.md#séptimo-cotejo-de-ubicaciones-en-v116) |

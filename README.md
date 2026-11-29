@@ -2,7 +2,7 @@
 
 ¿Cuándo y dónde se programaron los desfiles del carnaval de calle de São Paulo? Esta base reúne **4.889 registros** de ocho ediciones (2018–2020 y 2023–2027). Cada fila corresponde a una aparición de un bloco en una fuente. Un mismo bloco puede figurar en distintas fechas o ediciones. **2027 incorpora 780 desfiles preaprobados según la Portaria 008/2026.** [Programación y fuentes de 2027](docs/2027.md)
 
-**[Descargar la base en Excel](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.9/BlocosdeRuaData.xlsx)** · **[Descargar el CSV consolidado](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.9/blocos.csv)** · **[Instalar la aplicación](#instalar-la-aplicación)**
+**[Descargar la base en Excel](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.10/BlocosdeRuaData.xlsx)** · **[Descargar el CSV consolidado](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.10/blocos.csv)** · **[Instalar la aplicación](#instalar-la-aplicación)**
 
 Para consultar los registros basta con abrir el Excel o importar el CSV en tu herramienta habitual. Puedes hacerlo sin instalar Python ni ejecutar la app. [Fuentes y permisos de los datos](docs/permisos-datos.md)
 
@@ -27,9 +27,9 @@ El campo **Estado de verificación** indica qué se sabe sobre cada desfile. La 
 
 [Cómo se construyó la base y cómo se utilizó IA](docs/construccion.md) · [Diccionario de las 28 columnas y ejemplo del mapa](docs/diccionario.md)
 
-Si usas la base de datos en un artículo o proyecto, puedes citar la versión que descargaste. Para la v1.1.9, la referencia es:
+Si usas la base de datos en un artículo o proyecto, puedes citar la versión que descargaste. Para la v1.1.10, la referencia es:
 
-> Bravo Fernández, José & Antonia Romero. *Blocos de rua de São Paulo: base consolidada de desfiles y coordenadas* (v1.1.9) [conjunto de datos]. 28 de noviembre de 2026. GitHub. [Publicación v1.1.9](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.9)
+> Bravo Fernández, José & Antonia Romero. *Blocos de rua de São Paulo: base consolidada de desfiles y coordenadas* (v1.1.10) [conjunto de datos]. 29 de noviembre de 2026. GitHub. [Publicación v1.1.10](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.10)
 
 **BibTeX**
 
@@ -39,8 +39,8 @@ Si usas la base de datos en un artículo o proyecto, puedes citar la versión qu
   title = {Blocos de rua de São Paulo: base consolidada de desfiles y coordenadas},
   year = {2026},
   month = nov,
-  note = {Conjunto de datos, versión 1.1.9},
-  url = {https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.9}
+  note = {Conjunto de datos, versión 1.1.10},
+  url = {https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.10}
 }
 ```
 
@@ -56,9 +56,9 @@ Para comparar lugares en una misma fecha, descarga el **panel por hexágono y d�
 
 ## Instalar la aplicación
 
-La descarga etiquetada v1.1.9 corresponde a la publicación de esa versión. Las mejoras posteriores del servidor local y de la verificación SHA-256 del mapa están disponibles en [el código de la rama principal](https://github.com/josebravof99/blocos-de-rua-datos/tree/main/aplicacion).
+La v1.1.10 verifica la huella SHA-256 del mapa comprimido cuando lo descarga o reutiliza.
 
-Descarga y descomprime el [proyecto completo](https://github.com/josebravof99/blocos-de-rua-datos/archive/refs/tags/v1.1.9.zip). Abre una terminal en la carpeta del README. Los siguientes comandos crean un entorno virtual con Python 3.14 e instalan allí las dependencias.
+Descarga y descomprime el [proyecto completo](https://github.com/josebravof99/blocos-de-rua-datos/archive/refs/tags/v1.1.10.zip). Abre una terminal en la carpeta del README. Los siguientes comandos crean un entorno virtual con Python 3.14 e instalan allí las dependencias.
 
 **Windows (PowerShell)**
 

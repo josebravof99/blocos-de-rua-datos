@@ -9,3 +9,4 @@ aplicacion/datos/validacion*.json
 # Bases descomprimidas y paquete comprimido de la grilla (descargable desde Releases)
 aplicacion/datos/v*/
 aplicacion/datos/mapa.sqlite.gz
+aplicacion/datos/v1.1.10/
