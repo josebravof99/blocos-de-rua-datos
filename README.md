@@ -1,18 +1,42 @@
 # Blocos de rua de São Paulo
 
-¿Cuándo y dónde se programaron los desfiles del carnaval de calle de São Paulo? Esta base reúne **4.889 registros** de ocho ediciones (2018–2020 y 2023–2027). Cada fila corresponde a una aparición de un bloco en una fuente. Un mismo bloco puede figurar en distintas fechas o ediciones. **2027 incorpora 780 desfiles preaprobados según la Portaria 008/2026.** [Programación y fuentes de 2027](docs/2027.md)
+Programación del carnaval de calle de São Paulo y mapa de hexágonos para explorar los desfiles por fecha y territorio.
 
-**[Descargar la base en Excel](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.10/BlocosdeRuaData.xlsx)** · **[Descargar el CSV consolidado](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.10/blocos.csv)** · **[Instalar la aplicación](#instalar-la-aplicación)**
+**4.889 registros** · **8 ediciones** · **780 registros preaprobados para 2027**
 
-Para consultar los registros basta con abrir el Excel o importar el CSV en tu herramienta habitual. Puedes hacerlo sin instalar Python ni ejecutar la app. [Fuentes y permisos de los datos](docs/permisos-datos.md)
+**[Descargar Excel](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.10/BlocosdeRuaData.xlsx)** · **[Descargar CSV](https://github.com/josebravof99/blocos-de-rua-datos/releases/download/v1.1.10/blocos.csv)** · **[Descargar la aplicación en ZIP](https://github.com/josebravof99/blocos-de-rua-datos/archive/refs/tags/v1.1.10.zip)** · [Cómo instalarla](#instalar-la-aplicación)
 
-[![Mapa de São Paulo del 7 de febrero de 2026, con los desfiles y sus hexágonos vecinos en una grilla de 300 metros](docs/atlas-sao-paulo.png)](https://raw.githubusercontent.com/josebravof99/blocos-de-rua-datos/main/docs/atlas-sao-paulo.png)
+[![Mapa de São Paulo con los desfiles del 7 de febrero de 2026 y sus hexágonos vecinos](docs/atlas-sao-paulo.png)](docs/atlas-sao-paulo.png)
 
-[Ver la captura a tamaño completo · 1918 × 916 píxeles](https://raw.githubusercontent.com/josebravof99/blocos-de-rua-datos/main/docs/atlas-sao-paulo.png)
+*Vista de la aplicación con la grilla de 300 m. Haz clic en la captura para ampliarla.*
 
-## Qué contiene la base
+## Cómo se ve la base
 
-El CSV reúne los ocho años en una sola tabla de 28 columnas. En el Excel, la hoja **Consolidado** contiene los registros y **Fuentes** documenta su procedencia. Para seguir una corrección, busca el bloco y la fecha, consulta la referencia directa y lee la observación de esa fila.
+Cada fila documenta una aparición de un bloco en la programación publicada. Un bloco puede figurar en varias fechas o ediciones. Estos son tres registros del consolidado.
+
+| Bloco | Fecha | Inicio del desfile | Subprefectura publicada | Precisión de la ubicación |
+| --- | --- | --- | --- | --- |
+| Integrafolia | 2026-02-07 | 10:00 | Capela do Socorro | Exacta según la fuente |
+| Te Pego no Cantinho | 2027-02-14 | 14:00 | Butantã | Aproximada por recorrido |
+| Mensageiros do Reggae | 2027-02-06 | 13:15 | Butantã | Referencia territorial |
+
+
+El CSV reúne las **28 columnas** en una tabla. En el Excel, la hoja **Consolidado** contiene los registros y **Fuentes** documenta su procedencia. Para evaluar si hay evidencia de que un desfile se realizó, consulta **Estado de verificación**. [Diccionario de columnas](docs/diccionario.md) · [Cómo se construyó la base](docs/construccion.md)
+
+<details>
+<summary>Ver cobertura por año y precisión de las coordenadas</summary>
+
+| Edición | Registros |
+| --- | ---: |
+| 2018 | 491 |
+| 2019 | 545 |
+| 2020 | 716 |
+| 2023 | 480 |
+| 2024 | 536 |
+| 2025 | 712 |
+| 2026 | 629 |
+| 2027 | 780 |
+
 
 | Ubicación disponible | Registros |
 | --- | ---: |
@@ -21,38 +45,21 @@ El CSV reúne los ocho años en una sola tabla de 28 columnas. En el Excel, la h
 | Centroide o punto representativo de barrio o subprefectura | 360 |
 | Coordenada heredada sin método documentado | 17 |
 
-El campo **Estado de verificación** indica qué se sabe sobre cada desfile. La cobertura depende de las fuentes disponibles. En particular, **2021 y 2022 quedan fuera de la serie** por la suspensión del carnaval de calle oficial durante la pandemia de COVID-19. Para ver el historial completo de correcciones y cotejos (de `v1.0.1` a `v1.1.9`), consulta el [índice de cambios por versión](docs/cambios-datos.md) y la [revisión más reciente (v1.1.9)](docs/revision-v1.1.9.md). [Fuentes, correcciones y límites](LEEME_fuentes_y_formato.txt)
+La serie carece de observaciones de 2021 y 2022 por la suspensión del carnaval de calle oficial durante la pandemia. Un punto permanece fuera del municipio. [Fuentes y límites](LEEME_fuentes_y_formato.txt) · [Cotejo de ubicaciones exteriores](docs/revision-v1.0.1.md)
 
-## Cómo usar y citar esta versión
+</details>
 
-[Cómo se construyó la base y cómo se utilizó IA](docs/construccion.md) · [Diccionario de las 28 columnas y ejemplo del mapa](docs/diccionario.md)
+## Programación de 2027
 
-Si usas la base de datos en un artículo o proyecto, puedes citar la versión que descargaste. Para la v1.1.10, la referencia es:
-
-> Bravo Fernández, José & Antonia Romero. *Blocos de rua de São Paulo: base consolidada de desfiles y coordenadas* (v1.1.10) [conjunto de datos]. 29 de noviembre de 2026. GitHub. [Publicación v1.1.10](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.10)
-
-**BibTeX**
-
-```bibtex
-@Manual{BravoFernandez2026Blocos,
-  author = {Bravo Fernández, José and Romero, Antonia},
-  title = {Blocos de rua de São Paulo: base consolidada de desfiles y coordenadas},
-  year = {2026},
-  month = nov,
-  note = {Conjunto de datos, versión 1.1.10},
-  url = {https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.10}
-}
-```
-
-[Metadatos de citación en GitHub](CITATION.cff)
-
-[Índice de cambios de los datos por versión](docs/cambios-datos.md)
+La Portaria 008/2026 recoge **780 registros preaprobados**. Todos tienen una referencia espacial: **599** por calle o recorrido y **181** por subprefectura. En la aplicación, el filtro inicial de análisis usa las referencias de calle o recorrido. Selecciona **Todas** para incluir las territoriales. [Programación y fuentes de 2027](docs/2027.md)
 
 ## Explorar el mapa
 
-La aplicación abre con una grilla de **50 metros** y permite filtrar por fecha, distrito, subprefectura, nombre y precisión de la coordenada. Al seleccionar un hexágono puedes consultar los blocos de esa celda y su relación con las seis celdas vecinas. La capa de 2026 añade **511 recorridos** vinculados a registros de ese año.
+- **Filtra los desfiles** por fecha, distrito, subprefectura, nombre o precisión de las coordenadas.
+- **Consulta un hexágono y sus seis vecinos**. La grilla inicial es de 50 m y la capa de 2026 incluye 511 recorridos.
+- **Descarga el panel por hexágono y día**, con todas las celdas o solo las que contienen un bloco y sus vecinas.
 
-Para comparar lugares en una misma fecha, descarga el **panel por hexágono y día**. Puedes incluir las celdas con cero registros o limitar la descarga a las que contienen un bloco y sus vecinas. Tras corregir nueve ubicaciones, un punto sigue fuera del municipio. [Cotejo de los diez casos y de las rectificaciones de 2025](docs/revision-v1.0.1.md) [Guía del mapa y las exportaciones](aplicacion/LEEME.md)
+[Guía de la aplicación y las exportaciones](aplicacion/LEEME.md) · [Ejemplo reproducible del mapa](docs/diccionario.md#ejemplo-del-mapa) · [Índice de cambios por versión](docs/cambios-datos.md)
 
 ## Instalar la aplicación
 
@@ -76,7 +83,28 @@ python3.14 -m venv .venv
 .venv/bin/python aplicacion/iniciar.py
 ```
 
-Para volver a abrir la aplicación, repite el último comando. El primer inicio descomprime la grilla. El servidor escucha en la dirección local [127.0.0.1:8765](http://127.0.0.1:8765). Los puntos, las consultas y las exportaciones se procesan en tu equipo. Para dibujar el fondo de calles, el navegador solicita a OpenStreetMap los mosaicos de la zona visible. La revisión del 24 de noviembre de 2026 documenta las correcciones del servidor y las pruebas realizadas con el mapa. [Informe de seguridad de la app local](docs/seguridad.md)
+Para volver a abrir la aplicación, repite el último comando. En el primer inicio, la aplicación descarga la grilla si hace falta, comprueba su huella SHA-256 y la descomprime. El servidor escucha en la dirección local [127.0.0.1:8765](http://127.0.0.1:8765). Los puntos, las consultas y las exportaciones se procesan en tu equipo. Para dibujar el fondo de calles, el navegador solicita a OpenStreetMap los mosaicos de la zona visible. La revisión del 24 de noviembre de 2026 documenta las correcciones del servidor y las pruebas realizadas con el mapa. [Informe de seguridad de la app local](docs/seguridad.md)
+
+## Cómo usar y citar esta versión
+
+Si usas la base de datos en un artículo o proyecto, puedes citar la versión que descargaste. Para la v1.1.10, la referencia es:
+
+> Bravo Fernández, José & Antonia Romero. *Blocos de rua de São Paulo: base consolidada de desfiles y coordenadas* (v1.1.10) [conjunto de datos]. 29 de noviembre de 2026. GitHub. [Publicación v1.1.10](https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.10)
+
+**BibTeX**
+
+```bibtex
+@Manual{BravoFernandez2026Blocos,
+  author = {Bravo Fernández, José and Romero, Antonia},
+  title = {Blocos de rua de São Paulo: base consolidada de desfiles y coordenadas},
+  year = {2026},
+  month = nov,
+  note = {Conjunto de datos, versión 1.1.10},
+  url = {https://github.com/josebravof99/blocos-de-rua-datos/releases/tag/v1.1.10}
+}
+```
+
+[Metadatos de citación en GitHub](CITATION.cff)
 
 ## Licencias y atribución
 
