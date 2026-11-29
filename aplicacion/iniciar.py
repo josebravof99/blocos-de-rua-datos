@@ -45,6 +45,14 @@ def descargar_grilla(destino_gz: Path):
         temporal.unlink(missing_ok=True)
 
 
+def grilla_verificada(archivo: Path) -> bool:
+    with archivo.open('rb') as entrada:
+        if entrada.seek(0, 2) > MAX_GZ_BYTES:
+            return False
+        entrada.seek(0)
+        return hashlib.file_digest(entrada, 'sha256').hexdigest() == GZ_SHA256
+
+
 def preparar_base():
     datos = Path(__file__).resolve().parent / 'datos'
     destino = datos / 'v1.1.9' / 'mapa.sqlite'
@@ -52,7 +60,7 @@ def preparar_base():
     if destino.exists():
         return
     origen_gz = datos / 'mapa.sqlite.gz'
-    if not origen_gz.exists():
+    if not origen_gz.exists() or not grilla_verificada(origen_gz):
         descargar_grilla(origen_gz)
     with tempfile.NamedTemporaryFile(dir=destino.parent, delete=False) as tmp:
         temporal = Path(tmp.name)

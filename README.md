@@ -56,6 +56,8 @@ Para comparar lugares en una misma fecha, descarga el **panel por hexágono y d�
 
 ## Instalar la aplicación
 
+La descarga etiquetada v1.1.9 corresponde a la publicación de esa versión. Las mejoras posteriores del servidor local y de la verificación SHA-256 del mapa están disponibles en [el código de la rama principal](https://github.com/josebravof99/blocos-de-rua-datos/tree/main/aplicacion).
+
 Descarga y descomprime el [proyecto completo](https://github.com/josebravof99/blocos-de-rua-datos/archive/refs/tags/v1.1.9.zip). Abre una terminal en la carpeta del README. Los siguientes comandos crean un entorno virtual con Python 3.14 e instalan allí las dependencias.
 
 **Windows (PowerShell)**
