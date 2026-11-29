@@ -5,7 +5,7 @@ El CSV usa UTF-8, separador de coma y punto decimal. Excel reúne los mismos cam
 | Columna, en orden de archivo | Contenido e interpretación |
 | --- | --- |
 | Año | Edición de la programación, expresada con cuatro dígitos. |
-| ID en fuente | Identificador que permite localizar la entrada en su fuente. Puede ser un número, texto o una posición de fila asignada como referencia. Su alcance depende del documento. |
+| ID en fuente | Identificador que permite localizar la entrada en su fuente. Puede ser un número, texto o una posición de fila asignada como referencia. Su alcance depende del documento. No es una clave única: se repite cuando un registro con varias fechas se expande en varias filas, y en 2019 la fuente G1 asigna los ids 600 a 603 a dos blocos distintos. En 2024, «Retificación oficial (sin ID en anexo base)» marca las inclusiones posteriores a la lista base. Las fuentes de 2023 y 2025 no publican identificador. |
 | Nombre del bloco | Nombre registrado para esa aparición. Un nombre puede repetirse en varias filas. |
 | Fecha | Día programado del desfile, en formato AAAA-MM-DD. |
 | Hora de concentración | Hora anunciada para la reunión previa. |
